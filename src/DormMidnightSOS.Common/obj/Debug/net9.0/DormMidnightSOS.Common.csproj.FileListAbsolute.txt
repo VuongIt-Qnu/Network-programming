@@ -1,0 +1,11 @@
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.deps.json
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.dll
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.pdb
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.AssemblyInfoInputs.cache
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.AssemblyInfo.cs
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.csproj.CoreCompileInputs.cache
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.dll
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\refint\DormMidnightSOS.Common.dll
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.pdb
+c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\ref\DormMidnightSOS.Common.dll

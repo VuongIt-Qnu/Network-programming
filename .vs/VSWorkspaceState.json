@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\DormMidnightSOS.Client",
+    "\\src\\DormMidnightSOS.Client\\Services",
+    "\\src\\DormMidnightSOS.Common",
+    "\\src\\DormMidnightSOS.Common\\Enums",
+    "\\src\\DormMidnightSOS.Server",
+    "\\src\\DormMidnightSOS.Server\\Services"
+  ],
+  "SelectedNode": "\\src\\DormMidnightSOS.Common\\Enums\\RequestType.cs",
+  "PreviewInSolutionExplorer": false
+}

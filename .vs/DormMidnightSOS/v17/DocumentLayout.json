@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\DormMidnightSOS.Common\\Enums\\RequestType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\Documents\\DormMidnightSOS\\run-both.bat||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:run-both.bat||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RequestType.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestType.cs",
+              "RelativeDocumentMoniker": "src\\DormMidnightSOS.Common\\Enums\\RequestType.cs",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestType.cs",
+              "RelativeToolTip": "src\\DormMidnightSOS.Common\\Enums\\RequestType.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T02:33:23.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RequestStatus.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs",
+              "RelativeDocumentMoniker": "src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs",
+              "RelativeToolTip": "src\\DormMidnightSOS.Common\\Enums\\RequestStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T02:33:21.357Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "run-both.bat",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\run-both.bat",
+              "RelativeDocumentMoniker": "run-both.bat",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\run-both.bat",
+              "RelativeToolTip": "run-both.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2026-04-19T02:31:10.452Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
