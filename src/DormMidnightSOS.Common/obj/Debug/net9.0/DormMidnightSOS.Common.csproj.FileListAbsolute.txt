@@ -9,3 +9,15 @@ c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\ne
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\refint\DormMidnightSOS.Common.dll
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.pdb
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\ref\DormMidnightSOS.Common.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.deps.json
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\bin\Debug\net9.0\DormMidnightSOS.Common.pdb
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.AssemblyInfoInputs.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.AssemblyInfo.cs
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.csproj.CoreCompileInputs.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.sourcelink.json
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\refint\DormMidnightSOS.Common.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\DormMidnightSOS.Common.pdb
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Common\obj\Debug\net9.0\ref\DormMidnightSOS.Common.dll

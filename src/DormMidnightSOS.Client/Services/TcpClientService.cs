@@ -1,65 +1,128 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using System.Text.Json;
 using DormMidnightSOS.Common.Constants;
+using DormMidnightSOS.Common.Enums;
+using DormMidnightSOS.Common.Helpers;
 using DormMidnightSOS.Common.Models;
-
-using DormMidnightSOS.Common.Security;
 
 namespace DormMidnightSOS.Client.Services;
 
+/// <summary>
+/// TCP client wrapper:
+///   - Kết nối + gửi Hello
+///   - Heartbeat định kỳ (giữ kết nối + để Server biết online)
+///   - Lắng nghe packet (Alert / Notification / Chat / Ack)
+///   - Lắng nghe UDP Multicast (kênh phụ broadcast)
+/// </summary>
 public class TcpClientService : IDisposable
 {
-    private TcpClient? _tcpClient;
+    private TcpClient? _tcp;
     private NetworkStream? _stream;
-    private UdpClient? _udpClient;
-
+    private UdpClient? _udp;
     private readonly CancellationTokenSource _cts = new();
-    private bool _isConnected = false;
+    private readonly SemaphoreSlim _writeLock = new(1, 1);
+    private bool _connected;
 
-    public event Action<BroadcastMessage>? OnBroadcastReceived;
-    public event Action<string>? OnConnectionStatusChanged;
+    public string StudentId { get; private set; } = "";
+    public string DisplayName { get; private set; } = "";
+    public string Room { get; private set; } = "";
+    public string Building { get; private set; } = "";
+    public int Floor { get; private set; }
+    public UserRole Role { get; private set; } = UserRole.Student;
 
-    public async Task<bool> ConnectAsync(string roomNumber)
+    public event Action<Packet>? OnPacketReceived;
+    public event Action<string>? OnStatus;
+
+    public bool IsConnected => _connected && (_tcp?.Connected ?? false);
+
+    public async Task<bool> ConnectAsync(string studentId, string displayName, string room, UserRole role,
+        string host = AppConstants.DefaultClientHost)
     {
         try
         {
-            // Kết nối TCP
-            _tcpClient = new TcpClient();
-            await _tcpClient.ConnectAsync("127.0.0.1", AppConstants.ServerPort);  // Dùng 127.0.0.1 cho TCP
-            _stream = _tcpClient.GetStream();
-            _isConnected = true;
+            StudentId = studentId;
+            DisplayName = displayName;
+            Room = room.ToUpper().Trim();
+            Role = role;
 
-            OnConnectionStatusChanged?.Invoke($"✅ Đã kết nối - Phòng {roomNumber}");
+            _tcp = new TcpClient();
+            await _tcp.ConnectAsync(host, AppConstants.ServerPort);
+            _stream = _tcp.GetStream();
+            _connected = true;
+            OnStatus?.Invoke($"✅ Đã kết nối Server ({host}:{AppConstants.ServerPort})");
 
-            // Lắng nghe TCP (phản hồi SOS)
-            _ = ListenForTcpAsync();
+            // Gửi Hello
+            var (b, f, _) = RoomCode.Parse(Room);
+            Building = b;
+            Floor = f;
+            await SendAsync(new Packet
+            {
+                Type = PacketType.Hello,
+                Sender = StudentId,
+                SenderName = DisplayName,
+                Role = Role,
+                Room = Room,
+                Building = b,
+                Floor = f,
+                Title = "Hello"
+            });
 
-            // Lắng nghe Multicast (thông báo kiểm tra phòng)
+            _ = Task.Run(ReceiveLoopAsync);
+            _ = Task.Run(HeartbeatLoopAsync);
             StartMulticastListener();
-
             return true;
         }
         catch (Exception ex)
         {
-            OnConnectionStatusChanged?.Invoke($"❌ Lỗi kết nối: {ex.Message}");
+            OnStatus?.Invoke($"❌ Lỗi kết nối: {ex.Message}");
             return false;
         }
     }
 
-    private async Task ListenForTcpAsync()
+    private async Task ReceiveLoopAsync()
     {
-        var buffer = new byte[4096];
-        while (!_cts.Token.IsCancellationRequested && _isConnected)
+        var sb = new StringBuilder();
+        var buffer = new byte[8192];
+        try
+        {
+            while (!_cts.IsCancellationRequested && _connected && _stream != null)
+            {
+                int n = await _stream.ReadAsync(buffer, _cts.Token);
+                if (n == 0) break;
+
+                sb.Append(Encoding.UTF8.GetString(buffer, 0, n));
+                var raw = sb.ToString();
+                int last = raw.LastIndexOf(AppConstants.MessageDelimiter, StringComparison.Ordinal);
+                if (last < 0) continue;
+                var processable = raw[..(last + AppConstants.MessageDelimiter.Length)];
+                sb.Clear();
+                sb.Append(raw[(last + AppConstants.MessageDelimiter.Length)..]);
+
+                foreach (var p in PacketCodec.DecodeFrame(processable))
+                    OnPacketReceived?.Invoke(p);    // TCP đã được server filter theo scope
+            }
+        }
+        catch { }
+        finally
+        {
+            _connected = false;
+            OnStatus?.Invoke("❌ Mất kết nối Server");
+        }
+    }
+
+    private async Task HeartbeatLoopAsync()
+    {
+        var period = TimeSpan.FromSeconds(AppConstants.HeartbeatIntervalSeconds);
+        while (!_cts.IsCancellationRequested && _connected)
         {
             try
             {
-                if (_stream == null) break;
-                var bytes = await _stream.ReadAsync(buffer, _cts.Token);
-                if (bytes == 0) break;
+                await Task.Delay(period, _cts.Token);
+                await SendAsync(new Packet { Type = PacketType.Heartbeat, Sender = StudentId });
             }
-            catch { break; }
+            catch (TaskCanceledException) { break; }
+            catch { /* sẽ thoát ở lần kế nếu mất kết nối */ }
         }
     }
 
@@ -67,36 +130,27 @@ public class TcpClientService : IDisposable
     {
         try
         {
-            // Khởi tạo UdpClient và gán vào port Multicast cụ thể
-            _udpClient = new UdpClient();
-            _udpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-            _udpClient.Client.Bind(new IPEndPoint(IPAddress.Any, AppConstants.MulticastPort));
-            
-            _udpClient.JoinMulticastGroup(IPAddress.Parse(AppConstants.MulticastGroup));
+            _udp = new UdpClient();
+            _udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+            _udp.Client.Bind(new IPEndPoint(IPAddress.Any, AppConstants.MulticastPort));
+            _udp.JoinMulticastGroup(IPAddress.Parse(AppConstants.MulticastGroup));
 
             _ = Task.Run(async () =>
             {
-                while (!_cts.Token.IsCancellationRequested)
+                while (!_cts.IsCancellationRequested)
                 {
                     try
                     {
-                        var result = await _udpClient.ReceiveAsync();
-                        var text = Encoding.UTF8.GetString(result.Buffer);
-
-                        var messages = text.Split(AppConstants.MessageDelimiter, StringSplitOptions.RemoveEmptyEntries);
-
-                        foreach (var msg in messages)
+                        var res = await _udp.ReceiveAsync(_cts.Token);
+                        var raw = Encoding.UTF8.GetString(res.Buffer);
+                        foreach (var p in PacketCodec.DecodeFrame(raw))
                         {
-                            if (string.IsNullOrWhiteSpace(msg)) continue;
-                            try
-                            {
-                                // Giải mã dữ liệu nhận được
-                                var decrypted = SecurityHelper.Decrypt(msg);
-                                var broadcast = JsonSerializer.Deserialize<BroadcastMessage>(decrypted);
-                                if (broadcast != null)
-                                    OnBroadcastReceived?.Invoke(broadcast);
-                            }
-                            catch { }
+                            // UDP không có filter server-side → client TỰ kiểm tra phạm vi.
+                            // SOS phòng A101 → chỉ phòng A101 hiển thị.
+                            // FIRE tòa B → chỉ phòng B... hiển thị.
+                            // POWER tòa A tầng 3 → chỉ phòng A tầng 3 hiển thị.
+                            if (!p.IsTargetedAt(Room, Building, Floor, Role)) continue;
+                            OnPacketReceived?.Invoke(p);
                         }
                     }
                     catch { }
@@ -105,34 +159,34 @@ public class TcpClientService : IDisposable
         }
         catch (Exception ex)
         {
-            OnConnectionStatusChanged?.Invoke($"Lỗi Multicast: {ex.Message}");
+            OnStatus?.Invoke($"[Multicast!] {ex.Message}");
         }
     }
 
-    public async Task<bool> SendSOSAsync(SOSRequest request)
+    public async Task<bool> SendAsync(Packet p)
     {
-        if (_tcpClient == null || !_isConnected || _stream == null) return false;
-
+        if (_stream == null || !_connected) return false;
+        await _writeLock.WaitAsync();
         try
         {
-            var json = JsonSerializer.Serialize(request);
-            var encrypted = SecurityHelper.Encrypt(json) + AppConstants.MessageDelimiter;
-            await _stream.WriteAsync(Encoding.UTF8.GetBytes(encrypted));
+            await PacketCodec.SendAsync(_stream, p, _cts.Token);
             return true;
         }
         catch
         {
-            _isConnected = false;
+            _connected = false;
+            OnStatus?.Invoke("❌ Gửi thất bại - mất kết nối");
             return false;
         }
+        finally { _writeLock.Release(); }
     }
 
     public void Dispose()
     {
         _cts.Cancel();
-        _udpClient?.DropMulticastGroup(IPAddress.Parse(AppConstants.MulticastGroup));
-        _udpClient?.Close();
-        _stream?.Close();
-        _tcpClient?.Close();
+        try { _udp?.DropMulticastGroup(IPAddress.Parse(AppConstants.MulticastGroup)); } catch { }
+        try { _udp?.Close(); } catch { }
+        try { _stream?.Close(); } catch { }
+        try { _tcp?.Close(); } catch { }
     }
 }

@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "rX3eXaXed1s=",
+  "dgSpecHash": "fP1a4kBLoGo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Admin\\Documents\\DormMidnightSOS\\src\\DormMidnightSOS.Common\\DormMidnightSOS.Common.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Vuongstudy\\LTM\\Cuối Kỳ\\Dorm-Midnight-SOS\\src\\DormMidnightSOS.Common\\DormMidnightSOS.Common.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\vo190\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.12\\microsoft.netcore.app.ref.9.0.12.nupkg.sha512",
+    "C:\\Users\\vo190\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.12\\microsoft.windowsdesktop.app.ref.9.0.12.nupkg.sha512",
+    "C:\\Users\\vo190\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.12\\microsoft.aspnetcore.app.ref.9.0.12.nupkg.sha512"
+  ],
   "logs": []
 }

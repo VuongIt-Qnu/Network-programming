@@ -16,3 +16,22 @@ c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Client\obj\Debug\ne
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.pdb
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.genruntimeconfig.cache
 c:\Users\Admin\Documents\DormMidnightSOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\ref\DormMidnightSOS.Client.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Client.exe
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Client.deps.json
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Client.runtimeconfig.json
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Client.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Client.pdb
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Common.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\bin\Debug\net9.0-windows\DormMidnightSOS.Common.pdb
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.csproj.AssemblyReference.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.AssemblyInfoInputs.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.AssemblyInfo.cs
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.csproj.CoreCompileInputs.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.sourcelink.json
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidn.FDB46CC9.Up2Date
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\refint\DormMidnightSOS.Client.dll
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.pdb
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\DormMidnightSOS.Client.genruntimeconfig.cache
+C:\Vuongstudy\LTM\Cuối Kỳ\Dorm-Midnight-SOS\src\DormMidnightSOS.Client\obj\Debug\net9.0-windows\ref\DormMidnightSOS.Client.dll

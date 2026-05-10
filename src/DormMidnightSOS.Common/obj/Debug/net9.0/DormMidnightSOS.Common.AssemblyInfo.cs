@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DormMidnightSOS.Common")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f86ad6d16f8cb219487ad7bd8adcc0fb5d22c68")]
 [assembly: System.Reflection.AssemblyProductAttribute("DormMidnightSOS.Common")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DormMidnightSOS.Common")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
